@@ -1,17 +1,20 @@
 package com.wellsfargo.counselor.entity;
 
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 public class Advisor {
 
     @Id
-    @GeneratedValue()
-    private long advisorId;
+    @GeneratedValue
+    private Long advisorId;
 
     @Column(nullable = false)
     private String firstName;
@@ -28,6 +31,9 @@ public class Advisor {
     @Column(nullable = false)
     private String email;
 
+    @OneToMany(mappedBy = "advisor")
+    private List<Client> clients = new ArrayList<>();
+
     protected Advisor() {
 
     }
@@ -38,6 +44,7 @@ public class Advisor {
         this.address = address;
         this.phone = phone;
         this.email = email;
+        this.clients = new ArrayList<>();
     }
 
     public Long getAdvisorId() {
@@ -82,5 +89,13 @@ public class Advisor {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public List<Client> getClients() {
+        return clients;
+    }
+
+    public void setClients(List<Client> clients) {
+        this.clients = clients;
     }
 }

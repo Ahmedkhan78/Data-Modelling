@@ -4,13 +4,18 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 public class Portfolio {
 
     @Id
-    @GeneratedValue()
+    @GeneratedValue
     private Long portfolioId;
 
     @Column(nullable = false)
@@ -20,7 +25,11 @@ public class Portfolio {
     private double totalValue;
 
     @OneToOne
+    @JoinColumn(name = "client_id")
     private Client client;
+
+    @OneToMany(mappedBy = "portfolio")
+    private List<Security> securities = new ArrayList<>();
 
     protected Portfolio() {
 
@@ -30,6 +39,7 @@ public class Portfolio {
         this.portfolioName = portfolioName;
         this.totalValue = totalValue;
         this.client = client;
+        this.securities = new ArrayList<>();
     }
 
     public Long getPortfolioId() {
@@ -58,5 +68,13 @@ public class Portfolio {
 
     public void setClient(Client client) {
         this.client = client;
+    }
+
+    public List<Security> getSecurities() {
+        return securities;
+    }
+
+    public void setSecurities(List<Security> securities) {
+        this.securities = securities;
     }
 }
